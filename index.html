@@ -144,8 +144,17 @@ h2{font-size:clamp(2rem,3.6vw,2.9rem)}
 .split p a{color:var(--red);font-weight:600;text-decoration:none}
 .feats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.8rem 0}
 .feat{display:flex;align-items:center;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:0 10px 24px -20px rgba(0,0,0,.5)}
-.feat img{width:58px;height:58px;object-fit:contain}
-.feat b{font-family:var(--head);font-weight:900;color:var(--ink);line-height:1.2}
+.feat img,.feat>svg{width:54px;height:54px;object-fit:contain;flex:none;color:#CE1B2B}
+.feat b{display:block;font-family:var(--head);font-weight:900;color:var(--ink);line-height:1.2}
+.feat span{display:block;font-size:.9rem;line-height:1.35;color:var(--muted);margin-top:.2rem}
+/* Click-to-play video: only the still loads until someone presses play */
+.vid,.video iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:#000}
+.framed .vid img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.vbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1rem;padding:3.5rem 1.3rem 1.2rem;color:#fff;font-size:.95rem;line-height:1.3;background:linear-gradient(180deg,rgba(18,22,34,0),rgba(18,22,34,.88))}
+.vbar b{display:block;font-family:var(--head);font-weight:900;font-size:1.3rem}
+.play{flex:none;width:68px;height:68px;border-radius:50%;background:var(--red);border:3px solid #fff;display:grid;place-items:center;font-size:1.7rem}
+.vid:hover .play{background:var(--navy)}
+@media (max-width:560px){.play{width:48px;height:48px;font-size:1.25rem}.vbar{gap:.7rem;padding:2rem .9rem .8rem;font-size:.82rem}.vbar b{font-size:1.05rem}}
 @media (max-width:900px){.split{grid-template-columns:1fr}.feats{grid-template-columns:1fr}}
 
 /* ===== Services tiles ===== */
@@ -316,6 +325,7 @@ footer a:hover{color:#fff}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 3.5v17L21 12z"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M2 11 22 2l-9 20-2.5-8.5zm8.6 1.6 1.3 4.4L17 6.2z"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 1.5h2.2V4h5.6V1.5H17V4h3a1 1 0 0 1 1 1v15.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zM5.3 9.5v9.7h13.4V9.5zM7 11.5h3v3H7z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
@@ -385,6 +395,30 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<!-- ===== WHY CHOOSE US / ABOUT (video left, reasons right) ===== -->
+<section class="pattern pad" id="about">
+  <div class="wrap split">
+    <div class="framed video">
+      <a class="vid" id="vid" href="https://www.youtube.com/watch?v=aR2jjntOx0I" target="_blank" rel="noopener" data-yt="aR2jjntOx0I" aria-label="Play video: Origin wins the BBB Torch Award for Ethics">
+        <img src="images/video-torch-award.jpg" alt="Origin team member talking about the BBB Torch Award for Ethics" width="1280" height="720">
+        <span class="vbar"><span class="play"><svg class="ico"><use href="#i-play"/></svg></span><span><b>Watch Our Story</b>BBB Torch Award for Ethics winner</span></span>
+      </a>
+    </div>
+    <div>
+      <span class="eyebrow">About Us</span>
+      <h2>Why Choose Us?</h2>
+      <p>We are more than just your local home service provider – we are your trusted partner in creating a comfortable, efficient, and safe home. With four generations of experience serving Northern Colorado, we have established ourselves as a premier provider for <a href="https://originphce.com/plumbing/">plumbing</a>, <a href="https://originphce.com/heating/">heating</a>, <a href="https://originphce.com/cooling/">cooling</a>, and <a href="https://originphce.com/electrical/">electrical</a> solutions.</p>
+      <div class="feats">
+        <div class="feat"><img src="images/ico-leadership.png" alt=""><div><b>Expert Team Members</b><span>Skilled, licensed technicians</span></div></div>
+        <div class="feat"><img src="images/ico-house.png" alt=""><div><b>Family Owned for 4 Generations</b><span>Serving Northern Colorado since 1934</span></div></div>
+        <div class="feat"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="23" r="18"/><path d="m32 13 3.1 6.3 6.9 1-5 4.9 1.2 6.9L32 28.8l-6.2 3.3 1.2-6.9-5-4.9 6.9-1z"/><path d="M21 38 16 59l16-8 16 8-5-21"/></svg><div><b>Award-Winning Service</b><span>BBB A+ rated and voted #1 in Greeley</span></div></div>
+        <div class="feat"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h24l28 28-22 22L6 30z" transform="translate(0 -1)"/><circle cx="18" cy="19" r="4"/><path d="M41.500 32c-2.500-2.500-6.500-2.500-8.500-.5s-1.500 4.500 1 6 4.500 3.500 2.500 5.500-5.500 2-8-.5M42 29.500l-15 15"/></svg><div><b>Upfront Pricing</b><span>Free estimates on new equipment</span></div></div>
+      </div>
+      <a class="btn btn-red" href="https://originphce.com/about-us/">More About Origin</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 24/7 EMERGENCY ===== -->
 <section class="emergency">
   <div class="wrap">
@@ -402,24 +436,6 @@ footer a:hover{color:#fff}
       <article class="promo"><span class="tag">Rebates</span><h3>Save Up to <b>$9,000</b> in Rebates &amp; Incentives</h3><p>For a limited time, save up to $9,000 in rebates &amp; incentives on a qualifying high-efficiency HVAC system.</p><a href="https://originphce.com/promotions/">Click here to find out more! <svg class="ico"><use href="#i-right"/></svg></a><img class="shield" src="images/shield.png" alt=""></article>
       <article class="promo"><span class="tag">Water Heaters</span><h3><b>$150 Off</b> 40 or 50 Gallon Water Heaters, <b>$300 Off</b> Tankless</h3><p>Get $150 off when you purchase a new 40 or 50 gallon water heater, or receive $300 off the purchase of a new tankless water heater.</p><a href="https://originphce.com/promotions/">Click here to learn more! <svg class="ico"><use href="#i-right"/></svg></a><img class="shield" src="images/shield.png" alt=""></article>
       <article class="promo"><span class="tag">Heat Pumps</span><h3>Heat Pump <b>0% Interest</b> for 5 Years</h3><p>Take advantage of these savings when you install a new qualifying high-efficiency heat pump.</p><a href="https://originphce.com/promotions/">Click here to find out more! <svg class="ico"><use href="#i-right"/></svg></a><img class="shield" src="images/shield.png" alt=""></article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== ABOUT US ===== -->
-<section class="pattern pad" id="about">
-  <div class="wrap split">
-    <div class="framed"><img src="images/new-team.jpg" alt="The Origin Plumbing Heating Cooling Electrical team" loading="lazy"></div>
-    <div>
-      <span class="eyebrow">About Us</span>
-      <h2>Origin Plumbing Heating Cooling &amp; Electrical</h2>
-      <p>We are more than just your local home service provider – we are your trusted partner in creating a comfortable, efficient, and safe home. With four generations of experience serving Northern Colorado, we have established ourselves as a premier provider for <a href="https://originphce.com/plumbing/">plumbing</a>, <a href="https://originphce.com/heating/">heating</a>, <a href="https://originphce.com/cooling/">cooling</a>, and <a href="https://originphce.com/electrical/">electrical</a> solutions.</p>
-      <p>We now bring our residential and commercial services to Greeley, Evans, Timnath, Windsor, Severance, Eaton, Ault, Loveland, Berthoud and surrounding areas.</p>
-      <div class="feats">
-        <div class="feat"><img src="images/ico-leadership.png" alt=""><b>Expert Team Members</b></div>
-        <div class="feat"><img src="images/ico-house.png" alt=""><b>Family Owned for 4 Generations</b></div>
-      </div>
-      <a class="btn btn-red" href="https://originphce.com/about-us/">More About Origin</a>
     </div>
   </div>
 </section>
@@ -624,6 +640,19 @@ footer a:hover{color:#fff}
   var burger=document.getElementById('burger'),nav=document.getElementById('navbar');
   burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
   nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+  /* Video: swap the still for the YouTube player on click (opened as a local file, the link goes to YouTube instead) */
+  var vid=document.getElementById('vid');
+  vid.addEventListener('click',function(e){
+    if(location.protocol==='file:'||e.metaKey||e.ctrlKey)return;
+    e.preventDefault();
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+vid.dataset.yt+'?autoplay=1&rel=0';
+    f.title='Origin wins the BBB Torch Award for Ethics';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    vid.replaceWith(f);f.focus();
+  });
 
   /* Reviews: change only on click */
   var cards=[].slice.call(document.querySelectorAll('#revs .rcard')),page=0;
