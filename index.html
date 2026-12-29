@@ -297,8 +297,10 @@ details.more[open] summary .ico{rotate:-90deg}
 @media (max-width:600px){.wins-grid{grid-template-columns:1fr 1fr;gap:.7rem}.wins-grid li,.wins-grid li:nth-child(5){grid-column:auto}.wins-grid li:last-child{grid-column:1/-1}.best-top{grid-template-columns:1fr;gap:1.2rem;margin-top:0}.best-top .badge{width:150px;margin:-1.8rem auto 0}.best-ph .team{border-width:4px;border-radius:14px}.best-hd{text-align:center}}
 
 /* ===== Van + footer ===== */
-.park{position:relative;height:calc(70px + clamp(290px,38vw,600px) * .46);background:var(--light);z-index:2}
-.van{position:absolute;left:58%;bottom:-8px;width:clamp(290px,38vw,600px);height:auto;translate:-50% 0;filter:drop-shadow(0 16px 12px rgba(0,0,0,.3))}
+/* Same navy as the section above, so the van closes out that section instead of sitting in an empty band */
+.park{position:relative;height:calc(clamp(290px,38vw,600px) * .47);background:var(--navy-d);z-index:2}
+.best.pad{padding-bottom:clamp(2rem,3vw,2.8rem)}
+.van{position:absolute;left:50%;bottom:-8px;width:clamp(290px,38vw,600px);height:auto;translate:-50% 0;filter:drop-shadow(0 16px 12px rgba(0,0,0,.3))}
 .van.wait{transform:translateX(-130vw)}
 .van.go{animation:vanIn 3.2s cubic-bezier(.12,.6,.22,1) both!important}
 @keyframes vanIn{from{transform:translateX(-130vw)}to{transform:translateX(0)}}
